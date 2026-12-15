@@ -1,26 +1,2684 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <unistd.h> // For fork(), exec()
+## Slip 1
 
-int main() {
-    pid_t pid = fork();
 
-    if(pid < 0){
-        perror("Fork failed");
-        exit(1);
+
+### Q1. HTML5 Project Management Form with Internal CSS (10 Marks)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Project Management</title>
+  <style>
+    body {
+      background-color: yellow;
+      font-family: Arial, sans-serif;
     }
-
-    if(pid == 0){
-        // Child process
-        char *args[] = {"./programA", NULL};
-        execv(args[0], args);
-        perror("execv failed");
-        exit(1);
-    } else {
-        // Parent process
-        printf("I am parent\n");
-        // wait(NULL); // remove or replace with Sleep for Windows
+    h1 {
+      font-size: 6pt;
+      color: red;
+      text-align: center;
+      text-decoration: underline;
     }
+    form {
+      width: 400px;
+      margin: 20px auto;
+      padding: 20px;
+      background-color: cyan;
+      border-radius: 5px;
+    }
+    table { width: 100%; }
+    td { padding: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Project Management</h1>
+  <form>
+    <table>
+      <tr>
+        <td>Project Name</td>
+        <td><input type="text" placeholder="project name" required></td>
+      </tr>
+      <tr>
+        <td>Assigned to</td>
+        <td>
+          <select>
+            <option>Er Merry Petision</option>
+            <option>Mr. Patil</option>
+            <option>Ms. Sharma</option>
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td>Start Date</td>
+        <td><input type="date"></td>
+      </tr>
+      <tr>
+        <td>End Date</td>
+        <td><input type="date"></td>
+      </tr>
+      <tr>
+        <td>Priority</td>
+        <td>
+          <input type="radio" name="priority" value="High"> High
+          <input type="radio" name="priority" value="Average"> Average
+          <input type="radio" name="priority" value="Low"> Low
+        </td>
+      </tr>
+      <tr>
+        <td>Description</td>
+        <td><textarea rows="3" cols="22"></textarea></td>
+      </tr>
+      <tr>
+        <td colspan="2" align="center">
+          <input type="submit" value="Submit">
+          <input type="reset" value="Clear">
+        </td>
+      </tr>
+    </table>
+  </form>
+</body>
+</html>
 
-    return 0;
+```
+
+### Q2. MongoDB – Property & Owner System (16 Marks)
+
+```javascript
+use propertyDB
+
+// Insert 5 Owners
+db.owners.insertMany([
+  { _id: 1, name: "Mr.Patil", phone: "9876543210", city: "Pune" },
+  { _id: 2, name: "Mr.Deshmukh", phone: "9876543211", city: "Nashik" },
+  { _id: 3, name: "Ms.Joshi", phone: "9876543212", city: "Mumbai" },
+  { _id: 4, name: "Mr.Kulkarni", phone: "9876543213", city: "Nashik" },
+  { _id: 5, name: "Ms.Rao", phone: "9876543214", city: "Pune" }
+]);
+
+// Insert 5 Properties
+db.properties.insertMany([
+  { _id: 101, area: "Kothrud", city: "Pune", rate: 95000, owner_id: 1 },
+  { _id: 102, area: "Wakad", city: "Pune", rate: 150000, owner_id: 1 },
+  { _id: 103, area: "College Road", city: "Nashik", rate: 120000, owner_id: 2 },
+  { _id: 104, area: "Gangapur Road", city: "Nashik", rate: 85000, owner_id: 4 },
+  { _id: 105, area: "Andheri", city: "Mumbai", rate: 250000, owner_id: 3 }
+]);
+
+// a. Display area wise property details
+db.properties.find().sort({ area: 1 });
+
+// b. Display property owned by 'Mr.Patil' having minimum rate
+db.owners.aggregate([
+  { $match: { name: "Mr.Patil" } },
+  { $lookup: { from: "properties", localField: "_id", foreignField: "owner_id", as: "props" } },
+  { $unwind: "$props" },
+  { $sort: { "props.rate": 1 } },
+  { $limit: 1 },
+  { $project: { _id: 0, owner: "$name", property: "$props" } }
+]);
+
+// c. Give the details of owner whose property is at "Nashik"
+db.properties.aggregate([
+  { $match: { city: "Nashik" } },
+  { $lookup: { from: "owners", localField: "owner_id", foreignField: "_id", as: "owner_details" } },
+  { $unwind: "$owner_details" },
+  { $project: { _id: 0, owner_details: 1 } }
+]);
+
+// d. Display area of property whose rate is less than 100000
+db.properties.find({ rate: { $lt: 100000 } }, { _id: 0, area: 1, rate: 1 });
+
+```
+
+---
+
+## Slip 2
+
+
+
+### Q1. Bootstrap Container, Row, and 3 Columns (10 Marks)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bootstrap Grid</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container mt-4">
+    <div class="row text-center">
+      <div class="col-md-4 bg-primary text-white p-4 border">Column 1</div>
+      <div class="col-md-4 bg-success text-white p-4 border">Column 2</div>
+      <div class="col-md-4 bg-warning text-dark p-4 border">Column 3</div>
+    </div>
+  </div>
+</body>
+</html>
+
+```
+
+### Q2. MongoDB – Newspaper, Publisher & City (16 Marks)
+
+```javascript
+use newspaperDB
+
+// Insert 5 Publishers
+db.publishers.insertMany([
+  { _id: 1, name: "Sakal Media", state: "Maharashtra" },
+  { _id: 2, name: "Lokmat Group", state: "Maharashtra" },
+  { _id: 3, name: "Gujarat Samachar Ltd", state: "Gujrat" },
+  { _id: 4, name: "Sandesh Publications", state: "Gujrat" },
+  { _id: 5, name: "Times Group", state: "Maharashtra" }
+]);
+
+// Insert 5 Cities
+db.cities.insertMany([
+  { _id: 1, city_name: "NASHIK", state: "Maharashtra" },
+  { _id: 2, city_name: "PUNE", state: "Maharashtra" },
+  { _id: 3, city_name: "MUMBAI", state: "Maharashtra" },
+  { _id: 4, city_name: "AHMEDABAD", state: "Gujrat" },
+  { _id: 5, city_name: "SURAT", state: "Gujrat" }
+]);
+
+// Insert 5 Newspapers
+db.newspapers.insertMany([
+  { _id: 101, name: "Sakal", language: "Marathi", city: "NASHIK", state: "Maharashtra", sale: 45000, pub_id: 1 },
+  { _id: 102, name: "Lokmat", language: "Marathi", city: "PUNE", state: "Maharashtra", sale: 80000, pub_id: 2 },
+  { _id: 103, name: "Times of India", language: "English", city: "MUMBAI", state: "Maharashtra", sale: 95000, pub_id: 5 },
+  { _id: 104, name: "Gujarat Samachar", language: "Gujarati", city: "AHMEDABAD", state: "Gujrat", sale: 60000, pub_id: 3 },
+  { _id: 105, name: "Deshdoot", language: "Marathi", city: "NASHIK", state: "Maharashtra", sale: 30000, pub_id: 1 }
+]);
+
+// a. List all newspapers available in "NASHIK" city
+db.newspapers.find({ city: "NASHIK" }, { _id: 0, name: 1 });
+
+// b. List all the newspapers of "Marathi" language
+db.newspapers.find({ language: "Marathi" }, { _id: 0, name: 1 });
+
+// c. Count no. of publishers of "Gujrat" state
+db.publishers.countDocuments({ state: "Gujrat" });
+
+// d. Write a cursor to show newspapers with highest sale in Maharashtra State
+var cursor = db.newspapers.find({ state: "Maharashtra" }).sort({ sale: -1 }).limit(1);
+while (cursor.hasNext()) {
+  printjson(cursor.next());
 }
+
+```
+
+---
+
+## Slip 3
+
+
+
+### Q1. Bootstrap Image Thumbnails (10 Marks)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bootstrap Thumbnails</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container mt-4">
+    <h2 class="mb-3">Image Thumbnails</h2>
+    <div class="row">
+      <div class="col-md-4">
+        <img src="https://via.placeholder.com/300x200" class="img-thumbnail" alt="Image 1">
+      </div>
+      <div class="col-md-4">
+        <img src="https://via.placeholder.com/300x200" class="img-thumbnail" alt="Image 2">
+      </div>
+      <div class="col-md-4">
+        <img src="https://via.placeholder.com/300x200" class="img-thumbnail" alt="Image 3">
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+
+```
+
+### Q2. MongoDB – Employee & Department (16 Marks)
+
+```javascript
+use companyDB
+
+// Insert 5 Departments
+db.departments.insertMany([
+  { _id: 1, dept_name: "Sales", location: "Pune" },
+  { _id: 2, dept_name: "IT", location: "Mumbai" },
+  { _id: 3, dept_name: "HR", location: "Pune" },
+  { _id: 4, dept_name: "Finance", location: "Nashik" },
+  { _id: 5, dept_name: "Marketing", location: "Pune" }
+]);
+
+// Insert 5 Employees
+db.employees.insertMany([
+  { _id: 101, name: "Amit", salary: 60000, dept_name: "Sales" },
+  { _id: 102, name: "Sneha", salary: 85000, dept_name: "IT" },
+  { _id: 103, name: "Rahul", salary: 45000, dept_name: "Sales" },
+  { _id: 104, name: "Priya", salary: 72000, dept_name: "Sales" },
+  { _id: 105, name: "Vikram", salary: 55000, dept_name: "HR" }
+]);
+
+// a. Display name of employee who has highest salary
+db.employees.find({}, { _id: 0, name: 1, salary: 1 }).sort({ salary: -1 }).limit(1);
+
+// b. Display biggest department with max. no. of employees
+db.employees.aggregate([
+  { $group: { _id: "$dept_name", emp_count: { $sum: 1 } } },
+  { $sort: { emp_count: -1 } },
+  { $limit: 1 }
+]);
+
+// c. Write a cursor which shows department wise employee information
+var cursor = db.employees.find().sort({ dept_name: 1 });
+while (cursor.hasNext()) {
+  printjson(cursor.next());
+}
+
+// d. List all the employees who work in Sales dept and salary > 50000
+db.employees.find({ dept_name: "Sales", salary: { $gt: 50000 } });
+
+```
+
+---
+
+## Slip 4
+
+
+
+### Q1. Bootstrap Basic Styled Table (10 Marks)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bootstrap Table</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container mt-4">
+    <h2>Basic Table</h2>
+    <p>The .table class adds basic styling (light padding and only horizontal dividers) to a table:</p>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Email ID</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Aarav</td>
+          <td>Patil</td>
+          <td>aarav.patil@example.com</td>
+        </tr>
+        <tr>
+          <td>Neha</td>
+          <td>Deshmukh</td>
+          <td>neha.d@example.com</td>
+        </tr>
+        <tr>
+          <td>Rohan</td>
+          <td>Kulkarni</td>
+          <td>rohan.k@example.com</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
+
+```
+
+### Q2. MongoDB – Hospitals Around Nashik (16 Marks)
+
+```javascript
+use hospitalDB
+
+// Insert 10 Hospitals
+db.hospitals.insertMany([
+  { _id: 1, name: "Sahyadri Hospital", city: "Nashik", specializations: ["Pediatric", "Orthopedic"], doctors: ["Dr. Deshmukh", "Dr. Joshi"], rating: 4.5 },
+  { _id: 2, name: "Apollo Hospital", city: "Nashik", specializations: ["Gynaec", "Cardiology"], doctors: ["Dr. Kulkarni"], rating: 4.2 },
+  { _id: 3, name: "Wockhardt Hospital", city: "Nashik", specializations: ["Orthopedic", "Neurology"], doctors: ["Dr. Deshmukh"], rating: 4.8 },
+  { _id: 4, name: "City Care Hospital", city: "Pune", specializations: ["Pediatric"], doctors: ["Dr. Mehta"], rating: 3.5 },
+  { _id: 5, name: "Ashoka Medicover", city: "Nashik", specializations: ["Gynaec", "Pediatric"], doctors: ["Dr. Shah"], rating: 4.0 },
+  { _id: 6, name: "Shatabdi Hospital", city: "Nashik", specializations: ["Orthopedic"], doctors: ["Dr. Patil"], rating: 3.8 },
+  { _id: 7, name: "Lotus Hospital", city: "Pune", specializations: ["Gynaec"], doctors: ["Dr. Rao"], rating: 4.1 },
+  { _id: 8, name: "Lifeline Hospital", city: "Nashik", specializations: ["Pediatric"], doctors: ["Dr. Deshmukh"], rating: 3.9 },
+  { _id: 9, name: "Noble Hospital", city: "Pune", specializations: ["Cardiology"], doctors: ["Dr. Nair"], rating: 4.6 },
+  { _id: 10, name: "Magnum Heart Institute", city: "Nashik", specializations: ["Cardiology"], doctors: ["Dr. Kale"], rating: 4.4 }
+]);
+
+// Insert 10 Reviews
+db.reviews.insertMany([
+  { _id: 1, hospital_id: 1, person: "Anil", rating: 5, comment: "Great care" },
+  { _id: 2, hospital_id: 2, person: "Sunita", rating: 4, comment: "Good doctors" },
+  { _id: 3, hospital_id: 3, person: "Raj", rating: 5, comment: "Clean facility" },
+  { _id: 4, hospital_id: 4, person: "Meera", rating: 3, comment: "Average" },
+  { _id: 5, hospital_id: 5, person: "Kiran", rating: 4, comment: "Helpful staff" },
+  { _id: 6, hospital_id: 6, person: "Pooja", rating: 4, comment: "Good ortho dept" },
+  { _id: 7, hospital_id: 7, person: "Suresh", rating: 4, comment: "Nice service" },
+  { _id: 8, hospital_id: 8, person: "Deepa", rating: 3, comment: "Long wait" },
+  { _id: 9, hospital_id: 9, person: "Ramesh", rating: 5, comment: "Excellent" },
+  { _id: 10, hospital_id: 10, person: "Geeta", rating: 4, comment: "Recommended" }
+]);
+
+// a. List the names of hospitals with "Pediatric" specialization
+db.hospitals.find({ specializations: "Pediatric" }, { _id: 0, name: 1 });
+
+// b. List the names of all hospitals located in "Nashik" city
+db.hospitals.find({ city: "Nashik" }, { _id: 0, name: 1 });
+
+// c. List the names of hospitals where Dr. Deshmukh visits
+db.hospitals.find({ doctors: "Dr. Deshmukh" }, { _id: 0, name: 1 });
+
+// d. List the names of hospitals whose rating >= 4
+db.hospitals.find({ rating: { $gte: 4 } }, { _id: 0, name: 1, rating: 1 });
+
+```
+
+---
+
+## Slip 5
+
+
+
+### Q1. HTML Table with Border & Border-Radius (10 Marks)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>List of Persons</title>
+  <style>
+    table {
+      width: 60%;
+      margin: 20px auto;
+      border: 2px solid black;
+      border-radius: 12px;
+      border-spacing: 5px;
+      padding: 5px;
+    }
+    th, td {
+      border: 1px solid black;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+    h2 { text-align: center; }
+  </style>
+</head>
+<body>
+  <h2>List of Persons</h2>
+  <table>
+    <tr>
+      <th>Srno</th>
+      <th>Person Name</th>
+      <th>Age</th>
+      <th>Country</th>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Aditya</td>
+      <td>21</td>
+      <td>India</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>John</td>
+      <td>25</td>
+      <td>USA</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Priya</td>
+      <td>23</td>
+      <td>India</td>
+    </tr>
+  </table>
+</body>
+</html>
+
+```
+
+### Q2. MongoDB – Employees & Projects (16 Marks)
+
+```javascript
+use projectDB
+
+// Insert 5 Projects
+db.projects.insertMany([
+  { _id: 1, name: "E-Commerce Portal", project_type: "Web", duration_months: 6 },
+  { _id: 2, name: "Banking App", project_type: "Mobile", duration_months: 8 },
+  { _id: 3, name: "Portfolio Site", project_type: "Web", duration_months: 2 },
+  { _id: 4, name: "AI Chatbot", project_type: "AI", duration_months: 5 },
+  { _id: 5, name: "Inventory Tool", project_type: "Desktop", duration_months: 3 }
+]);
+
+// Insert 5 Employees
+db.employees.insertMany([
+  { _id: 101, name: "Mr. Patil", project_ids: [1, 2] },
+  { _id: 102, name: "Ms. Joshi", project_ids: [1, 4] },
+  { _id: 103, name: "Mr. Verma", project_ids: [1, 3] },
+  { _id: 104, name: "Ms. Nair", project_ids: [2, 5] },
+  { _id: 105, name: "Mr. Shah", project_ids: [4] }
+]);
+
+// a. List all names of projects where Project_type = "Web"
+db.projects.find({ project_type: "Web" }, { _id: 0, name: 1 });
+
+// b. List all the projects with duration greater than 3 months
+db.projects.find({ duration_months: { $gt: 3 } }, { _id: 0, name: 1, duration_months: 1 });
+
+// c. Count no. of employees working on "E-Commerce Portal" (project_id: 1)
+db.employees.countDocuments({ project_ids: 1 });
+
+// d. List the names of projects on which Mr. Patil is working
+db.employees.aggregate([
+  { $match: { name: "Mr. Patil" } },
+  { $lookup: { from: "projects", localField: "project_ids", foreignField: "_id", as: "assigned_projects" } },
+  { $project: { _id: 0, name: 1, projects: "$assigned_projects.name" } }
+]);
+
+Here are the complete solutions for **Slips 6 to 10**.
+
+---
+
+## Slip 6
+
+
+
+### Q1. Complete Web Page (Logo, Text, Pictures, Hyperlinks, Nav, Table) (10 Marks)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tech College Portal</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+    header { background: #2c3e50; color: white; padding: 15px; display: flex; align-items: center; }
+    header img { width: 50px; height: 50px; margin-right: 15px; }
+    nav { background: #34495e; padding: 10px; }
+    nav a { color: white; margin-right: 15px; text-decoration: none; font-weight: bold; }
+    main { padding: 20px; }
+    table { width: 60%; border-collapse: collapse; margin-top: 15px; }
+    th, td { border: 1px solid #333; padding: 8px; text-align: left; }
+    th { background: #ecf0f1; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://via.placeholder.com/50" alt="College Logo">
+    <h1>Pune Institute of Computer Studies</h1>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#courses">Courses</a>
+    <a href="https://www.unipune.ac.in" target="_blank">SPPU Official</a>
+  </nav>
+
+  <main>
+    <section id="about">
+      <h2>About Us</h2>
+      <p>We offer postgraduate and undergraduate programs in Computer Science with modern labs and experienced faculty.</p>
+      <img src="https://via.placeholder.com/400x180" alt="Campus View">
+    </section>
+
+    <section id="courses">
+      <h2>Courses Offered</h2>
+      <table>
+        <tr>
+          <th>Course</th>
+          <th>Duration</th>
+          <th>Intake</th>
+        </tr>
+        <tr>
+          <td>M.Sc. Computer Science</td>
+          <td>2 Years</td>
+          <td>60</td>
+        </tr>
+        <tr>
+          <td>B.Sc. Computer Science</td>
+          <td>3 Years</td>
+          <td>120</td>
+        </tr>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
+
+```
+
+### Q2. MongoDB – Insurance Policies & Customers (16 Marks)
+
+```javascript
+use insuranceDB
+
+// Insert 5 Policies
+db.policies.insertMany([
+  { _id: 1, name: "Komal Jeevan", company: "LIC", policy_type: "Monthly", premium: 2000 },
+  { _id: 2, name: "Jeevan Anand", company: "LIC", policy_type: "half yearly", premium: 12000 },
+  { _id: 3, name: "Health Shield", company: "HDFC Ergo", policy_type: "Yearly", premium: 15000 },
+  { _id: 4, name: "Smart Protect", company: "ICICI", policy_type: "Monthly", premium: 3000 },
+  { _id: 5, name: "Future Secure", company: "SBI Life", policy_type: "half yearly", premium: 10000 }
+]);
+
+// Insert 5 Customers
+db.customers.insertMany([
+  { _id: 101, name: "Aarav Patil", city: "Pune", policy_id: 1 },
+  { _id: 102, name: "Sneha Joshi", city: "Mumbai", policy_id: 2 },
+  { _id: 103, name: "Rohan Kale", city: "Nashik", policy_id: 1 },
+  { _id: 104, name: "Priya Deshmukh", city: "Pune", policy_id: 5 },
+  { _id: 105, name: "Vikram Shah", city: "Nagpur", policy_id: 4 }
+]);
+
+// a. List the details of customers who have taken "Komal Jeevan" Policy
+db.policies.aggregate([
+  { $match: { name: "Komal Jeevan" } },
+  { $lookup: { from: "customers", localField: "_id", foreignField: "policy_id", as: "customer_details" } },
+  { $unwind: "$customer_details" },
+  { $project: { _id: 0, customer_details: 1 } }
+]);
+
+// b. Display average premium amount
+db.policies.aggregate([
+  { $group: { _id: null, avg_premium: { $avg: "$premium" } } }
+]);
+
+// c. Increase the premium amount by 5% for policy type = "Monthly"
+db.policies.updateMany(
+  { policy_type: "Monthly" },
+  { $mul: { premium: 1.05 } }
+);
+
+// d. Count no. of customers who have taken policy type "half yearly"
+db.customers.aggregate([
+  { $lookup: { from: "policies", localField: "policy_id", foreignField: "_id", as: "pol" } },
+  { $unwind: "$pol" },
+  { $match: { "pol.policy_type": "half yearly" } },
+  { $count: "half_yearly_customers" }
+]);
+
+```
+
+---
+
+## Slip 7
+
+
+
+### Q1. 3D Text Effect on Hover (10 Marks)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>3D Text on Hover</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f4f4f4;
+      font-family: 'Arial Black', sans-serif;
+    }
+    .text-3d {
+      font-size: 64px;
+      color: #2980b9;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .text-3d:hover {
+      color: #e74c3c;
+      transform: translate(-5px, -5px);
+      text-shadow:
+        1px 1px 0 #c0392b,
+        2px 2px 0 #c0392b,
+        3px 3px 0 #a93226,
+        4px 4px 0 #a93226,
+        5px 5px 0 #922b21,
+        6px 6px 10px rgba(0, 0, 0, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <div class="text-3d">HOVER OVER ME</div>
+</body>
+</html>
+
+```
+
+### Q2. MongoDB – Bank Customer & Accounts (16 Marks)
+
+```javascript
+use bankDB
+
+// Insert 5 Customers / Accounts
+db.customers.insertMany([
+  { _id: 1, first_name: "Suresh", last_name: "Patil", acctype: "Saving", branch: "Pune", open_date: "1/1/2020", balance: 50000 },
+  { _id: 2, first_name: "Sneha", last_name: "Kulkarni", acctype: "Loan", branch: "Pune", open_date: "15/03/2021", balance: 200000 },
+  { _id: 3, first_name: "Amit", last_name: "Deshmukh", acctype: "Saving", branch: "Nashik", open_date: "1/1/2020", balance: 75000 },
+  { _id: 4, first_name: "Rohan", last_name: "Joshi", acctype: "Loan", branch: "Pune", open_date: "10/06/2022", balance: 150000 },
+  { _id: 5, first_name: "Sanjay", last_name: "Rao", acctype: "Current", branch: "Mumbai", open_date: "1/1/2020", balance: 90000 }
+]);
+
+// Insert 5 Transactions
+db.transactions.insertMany([
+  { _id: 101, cust_id: 1, type: "Deposit", amount: 10000, date: "10/01/2023" },
+  { _id: 102, cust_id: 2, type: "EMI", amount: 5000, date: "12/01/2023" },
+  { _id: 103, cust_id: 3, type: "Withdraw", amount: 2000, date: "15/01/2023" },
+  { _id: 104, cust_id: 4, type: "EMI", amount: 8000, date: "18/01/2023" },
+  { _id: 105, cust_id: 5, type: "Deposit", amount: 25000, date: "20/01/2023" }
+]);
+
+// a. List names of all customers whose first name starts with "S"
+db.customers.find({ first_name: /^S/ }, { _id: 0, first_name: 1, last_name: 1 });
+
+// b. List all customers who opened an account on "1/1/2020" in "Pune" branch
+db.customers.find({ open_date: "1/1/2020", branch: "Pune" });
+
+// c. List the names of customers where acctype = "Saving"
+db.customers.find({ acctype: "Saving" }, { _id: 0, first_name: 1, last_name: 1 });
+
+// d. Count total no. of loan account holders of "Pune" branch
+db.customers.countDocuments({ acctype: "Loan", branch: "Pune" });
+
+```
+
+---
+
+## Slip 8
+
+
+
+### Q1. Bootstrap Buttons with Different Styles (10 Marks)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bootstrap Buttons</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container mt-5">
+    <h2 class="mb-3">Bootstrap Button Styles</h2>
+    <button type="button" class="btn btn-secondary">Secondary</button>
+    <button type="button" class="btn btn-primary">Primary</button>
+    <button type="button" class="btn btn-success">Success</button>
+    <button type="button" class="btn btn-danger">Error</button>
+    <button type="button" class="btn btn-info">Info</button>
+    <button type="button" class="btn btn-warning">Warning</button>
+    <button type="button" class="btn btn-danger">Danger</button>
+  </div>
+</body>
+</html>
+
+```
+
+### Q2. MongoDB – Inventory & Warehouses (16 Marks)
+
+```javascript
+use inventoryDB
+
+// Insert 5 Items
+db.items.insertMany([
+  { _id: 1, name: "Planner", qty: 40, status: "A", height: 10, tags: ["office", "paper"] },
+  { _id: 2, name: "Notebook", qty: 350, status: "A", height: 12, tags: ["school", "paper", "ruled"] },
+  { _id: 3, name: "Marker", qty: 30, status: "B", height: 6, tags: ["office", "ink", "board", "color", "pen", "stationery"] },
+  { _id: 4, name: "Folder", qty: 45, status: "C", height: 14, tags: ["office", "plastic"] },
+  { _id: 5, name: "Stapler", qty: 420, status: "B", height: 5, tags: ["metal", "office"] }
+]);
+
+// Insert 5 Warehouses
+db.warehouses.insertMany([
+  { _id: 101, name: "Pune Central", stock: [{ item: "Planner", qty: 15 }, { item: "Notebook", qty: 200 }] },
+  { _id: 102, name: "Mumbai West", stock: [{ item: "Planner", qty: 25 }, { item: "Marker", qty: 30 }] },
+  { _id: 103, name: "Nashik Hub", stock: [{ item: "Planner", qty: 10 }, { item: "Folder", qty: 45 }] },
+  { _id: 104, name: "Nagpur Depot", stock: [{ item: "Stapler", qty: 420 }] },
+  { _id: 105, name: "Thane Store", stock: [{ item: "Notebook", qty: 150 }] }
+]);
+
+// a. List all items where qty is greater than 300
+db.items.find({ qty: { $gt: 300 } });
+
+// b. List all items which have tags less than 5
+db.items.find({ $expr: { $lt: [{ $size: "$tags" }, 5] } });
+
+// c. List all items having status = "B" OR (qty < 50 AND height > 8)
+db.items.find({
+  $or: [
+    { status: "B" },
+    { qty: { $lt: 50 }, height: { $gt: 8 } }
+  ]
+});
+
+// d. Find all warehouses that keep item "Planner" with in-stock quantity < 20
+db.warehouses.find(
+  { stock: { $elemMatch: { item: "Planner", qty: { $lt: 20 } } } },
+  { _id: 0, name: 1, stock: 1 }
+);
+
+```
+
+---
+
+## Slip 9
+
+
+
+### Q1. HTML5 Student Registration Form (search, email, date, etc.) (10 Marks)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>College Admission Registration</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f9f9f9; padding: 20px; }
+    form { width: 420px; margin: auto; background: white; padding: 20px; border: 1px solid #ccc; border-radius: 8px; }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    input, select { width: 95%; padding: 8px; margin-top: 4px; }
+    button { margin-top: 15px; padding: 10px 18px; }
+  </style>
+</head>
+<body>
+  <form>
+    <h2>Student Admission Form</h2>
+    <label>Search Course:</label>
+    <input type="search" placeholder="Search M.Sc., B.Sc., etc.">
+
+    <label>Full Name:</label>
+    <input type="text" required placeholder="Enter full name">
+
+    <label>Email ID:</label>
+    <input type="email" required placeholder="student@example.com">
+
+    <label>Date of Birth:</label>
+    <input type="date" required>
+
+    <label>Mobile Number:</label>
+    <input type="tel" pattern="[0-9]{10}" placeholder="10-digit mobile">
+
+    <label>Percentage (12th / Graduation):</label>
+    <input type="number" min="0" max="100" step="0.1">
+
+    <label>Portfolio / LinkedIn URL:</label>
+    <input type="url" placeholder="https://...">
+
+    <button type="submit">Register</button>
+    <button type="reset">Reset</button>
+  </form>
+</body>
+</html>
+
+```
+
+### Q2. MongoDB – Customer Loan Information (16 Marks)
+
+```javascript
+use loanDB
+
+// Insert 10 Customers
+db.customers.insertMany([
+  { _id: 1, name: "Deepak Joshi", city: "Pimpri", address: "Sector 5, Pimpri" },
+  { _id: 2, name: "Mr. Patil", city: "Pimpri", address: "Old Sangvi, Pimpri" },
+  { _id: 3, name: "Dinesh Kale", city: "Pune", address: "Kothrud, Pune" },
+  { _id: 4, name: "Sneha Rao", city: "Pimpri", address: "Chinchwad, Pimpri" },
+  { _id: 5, name: "Amit Shah", city: "Mumbai", address: "Dadar, Mumbai" },
+  { _id: 6, name: "Devika Nair", city: "Nashik", address: "College Rd, Nashik" },
+  { _id: 7, name: "Rohan Verma", city: "Pimpri", address: "Akurdi, Pimpri" },
+  { _id: 8, name: "Priya Mehta", city: "Pune", address: "Wakad, Pune" },
+  { _id: 9, name: "Vikram Singh", city: "Pimpri", address: "Nigdi, Pimpri" },
+  { _id: 10, name: "Neha Gupta", city: "Pune", address: "Baner, Pune" }
+]);
+
+// Insert 10 Loans
+db.loans.insertMany([
+  { _id: 101, cust_id: 1, loan_type: "Home", loan_amt: 500000 },
+  { _id: 102, cust_id: 2, loan_type: "Car", loan_amt: 250000 },
+  { _id: 103, cust_id: 3, loan_type: "Personal", loan_amt: 80000 },
+  { _id: 104, cust_id: 4, loan_type: "Education", loan_amt: 300000 },
+  { _id: 105, cust_id: 5, loan_type: "Business", loan_amt: 900000 },
+  { _id: 106, cust_id: 6, loan_type: "Gold", loan_amt: 120000 },
+  { _id: 107, cust_id: 7, loan_type: "Home", loan_amt: 650000 },
+  { _id: 108, cust_id: 8, loan_type: "Personal", loan_amt: 95000 },
+  { _id: 109, cust_id: 9, loan_type: "Car", loan_amt: 400000 },
+  { _id: 110, cust_id: 10, loan_type: "Education", loan_amt: 180000 }
+]);
+
+// a. List all customers whose name starts with 'D'
+db.customers.find({ name: /^D/ });
+
+// b. List names of customers in descending order who took a loan from Pimpri city
+db.customers.find({ city: "Pimpri" }, { _id: 0, name: 1 }).sort({ name: -1 });
+
+// c. Display customer details having maximum loan amount
+db.loans.aggregate([
+  { $sort: { loan_amt: -1 } },
+  { $limit: 1 },
+  { $lookup: { from: "customers", localField: "cust_id", foreignField: "_id", as: "customer" } },
+  { $unwind: "$customer" },
+  { $project: { _id: 0, loan_amt: 1, customer: 1 } }
+]);
+
+// d. Update address of customer "Mr. Patil" whose loan_amt > 100000
+var patil = db.customers.findOne({ name: "Mr. Patil" });
+if (patil && db.loans.findOne({ cust_id: patil._id, loan_amt: { $gt: 100000 } })) {
+  db.customers.updateOne(
+    { _id: patil._id },
+    { $set: { address: "New Pimple Saudagar, Pune" } }
+  );
+}
+
+```
+
+---
+
+## Slip 10
+
+
+
+### Q1. CSS Transition Properties, Delay, and Duration (10 Marks)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Transitions</title>
+  <style>
+    .box {
+      width: 150px;
+      height: 150px;
+      background-color: #3498db;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      margin: 80px auto;
+      transition-property: width, height, background-color, transform;
+      transition-duration: 2s;
+      transition-delay: 0.5s;
+      transition-timing-function: ease-in-out;
+    }
+    .box:hover {
+      width: 280px;
+      height: 200px;
+      background-color: #2ecc71;
+      transform: rotate(15deg);
+    }
+  </style>
+</head>
+<body>
+  <div class="box">Hover Here</div>
+</body>
+</html>
+
+```
+
+### Q2. MongoDB – Online Shopping Information (16 Marks)
+
+```javascript
+use shoppingDB
+
+// Insert 5 Products
+db.products.insertMany([
+  { _id: 1, name: "Galaxy S24", brand: "Samsung", warranty_years: 1, rating: 4.8 },
+  { _id: 2, name: "MacBook Air", brand: "Apple", warranty_years: 1, rating: 4.9 },
+  { _id: 3, name: "Bravia TV", brand: "Sony", warranty_years: 2, rating: 4.6 },
+  { _id: 4, name: "IdeaPad Slim", brand: "Lenovo", warranty_years: 1, rating: 4.5 },
+  { _id: 5, name: "Whirlpool Fridge", brand: "Whirlpool", warranty_years: 3, rating: 4.3 }
+]);
+
+// Insert 5 Customers / Purchases
+db.customers.insertMany([
+  { _id: 101, name: "Aditya", city: "Pune", purchase_date: "15/08/2023", billamt: 75000, product_id: 1 },
+  { _id: 102, name: "Riya", city: "Mumbai", purchase_date: "15/08/2023", billamt: 95000, product_id: 2 },
+  { _id: 103, name: "Karan", city: "Pune", purchase_date: "20/08/2023", billamt: 40000, product_id: 4 },
+  { _id: 104, name: "Meera", city: "Pune", purchase_date: "10/09/2023", billamt: 62000, product_id: 3 },
+  { _id: 105, name: "Suresh", city: "Nashik", purchase_date: "15/08/2023", billamt: 28000, product_id: 5 }
+]);
+
+// a. List the names of products whose warranty period is one year
+db.products.find({ warranty_years: 1 }, { _id: 0, name: 1 });
+
+// b. List the customers who made a purchase on "15/08/2023"
+db.customers.find({ purchase_date: "15/08/2023" }, { _id: 0, name: 1, purchase_date: 1 });
+
+// c. Display the names of products with brand which have highest rating
+db.products.find({}, { _id: 0, name: 1, brand: 1, rating: 1 }).sort({ rating: -1 }).limit(1);
+
+// d. Display customers who stay in "Pune" city and billamt > 50000
+db.customers.find({ city: "Pune", billamt: { $gt: 50000 } });
+
+```
+
+---
+
+Reply **"next"** for **Slips 11 to 15** (which completes MongoDB and starts Neo4j/Cypher).
+
+Here are the complete solutions for **Slips 6 to 10**.
+
+---
+
+## Slip 6
+
+
+
+### Q1. Complete Web Page (Logo, Text, Pictures, Hyperlinks, Nav, Table) (10 Marks)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tech College Portal</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+    header { background: #2c3e50; color: white; padding: 15px; display: flex; align-items: center; }
+    header img { width: 50px; height: 50px; margin-right: 15px; }
+    nav { background: #34495e; padding: 10px; }
+    nav a { color: white; margin-right: 15px; text-decoration: none; font-weight: bold; }
+    main { padding: 20px; }
+    table { width: 60%; border-collapse: collapse; margin-top: 15px; }
+    th, td { border: 1px solid #333; padding: 8px; text-align: left; }
+    th { background: #ecf0f1; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://via.placeholder.com/50" alt="College Logo">
+    <h1>Pune Institute of Computer Studies</h1>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#courses">Courses</a>
+    <a href="https://www.unipune.ac.in" target="_blank">SPPU Official</a>
+  </nav>
+
+  <main>
+    <section id="about">
+      <h2>About Us</h2>
+      <p>We offer postgraduate and undergraduate programs in Computer Science with modern labs and experienced faculty.</p>
+      <img src="https://via.placeholder.com/400x180" alt="Campus View">
+    </section>
+
+    <section id="courses">
+      <h2>Courses Offered</h2>
+      <table>
+        <tr>
+          <th>Course</th>
+          <th>Duration</th>
+          <th>Intake</th>
+        </tr>
+        <tr>
+          <td>M.Sc. Computer Science</td>
+          <td>2 Years</td>
+          <td>60</td>
+        </tr>
+        <tr>
+          <td>B.Sc. Computer Science</td>
+          <td>3 Years</td>
+          <td>120</td>
+        </tr>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
+
+```
+
+### Q2. MongoDB – Insurance Policies & Customers (16 Marks)
+
+```javascript
+use insuranceDB
+
+// Insert 5 Policies
+db.policies.insertMany([
+  { _id: 1, name: "Komal Jeevan", company: "LIC", policy_type: "Monthly", premium: 2000 },
+  { _id: 2, name: "Jeevan Anand", company: "LIC", policy_type: "half yearly", premium: 12000 },
+  { _id: 3, name: "Health Shield", company: "HDFC Ergo", policy_type: "Yearly", premium: 15000 },
+  { _id: 4, name: "Smart Protect", company: "ICICI", policy_type: "Monthly", premium: 3000 },
+  { _id: 5, name: "Future Secure", company: "SBI Life", policy_type: "half yearly", premium: 10000 }
+]);
+
+// Insert 5 Customers
+db.customers.insertMany([
+  { _id: 101, name: "Aarav Patil", city: "Pune", policy_id: 1 },
+  { _id: 102, name: "Sneha Joshi", city: "Mumbai", policy_id: 2 },
+  { _id: 103, name: "Rohan Kale", city: "Nashik", policy_id: 1 },
+  { _id: 104, name: "Priya Deshmukh", city: "Pune", policy_id: 5 },
+  { _id: 105, name: "Vikram Shah", city: "Nagpur", policy_id: 4 }
+]);
+
+// a. List the details of customers who have taken "Komal Jeevan" Policy
+db.policies.aggregate([
+  { $match: { name: "Komal Jeevan" } },
+  { $lookup: { from: "customers", localField: "_id", foreignField: "policy_id", as: "customer_details" } },
+  { $unwind: "$customer_details" },
+  { $project: { _id: 0, customer_details: 1 } }
+]);
+
+// b. Display average premium amount
+db.policies.aggregate([
+  { $group: { _id: null, avg_premium: { $avg: "$premium" } } }
+]);
+
+// c. Increase the premium amount by 5% for policy type = "Monthly"
+db.policies.updateMany(
+  { policy_type: "Monthly" },
+  { $mul: { premium: 1.05 } }
+);
+
+// d. Count no. of customers who have taken policy type "half yearly"
+db.customers.aggregate([
+  { $lookup: { from: "policies", localField: "policy_id", foreignField: "_id", as: "pol" } },
+  { $unwind: "$pol" },
+  { $match: { "pol.policy_type": "half yearly" } },
+  { $count: "half_yearly_customers" }
+]);
+
+```
+
+---
+
+## Slip 7
+
+
+
+### Q1. 3D Text Effect on Hover (10 Marks)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>3D Text on Hover</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f4f4f4;
+      font-family: 'Arial Black', sans-serif;
+    }
+    .text-3d {
+      font-size: 64px;
+      color: #2980b9;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .text-3d:hover {
+      color: #e74c3c;
+      transform: translate(-5px, -5px);
+      text-shadow:
+        1px 1px 0 #c0392b,
+        2px 2px 0 #c0392b,
+        3px 3px 0 #a93226,
+        4px 4px 0 #a93226,
+        5px 5px 0 #922b21,
+        6px 6px 10px rgba(0, 0, 0, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <div class="text-3d">HOVER OVER ME</div>
+</body>
+</html>
+
+```
+
+### Q2. MongoDB – Bank Customer & Accounts (16 Marks)
+
+```javascript
+use bankDB
+
+// Insert 5 Customers / Accounts
+db.customers.insertMany([
+  { _id: 1, first_name: "Suresh", last_name: "Patil", acctype: "Saving", branch: "Pune", open_date: "1/1/2020", balance: 50000 },
+  { _id: 2, first_name: "Sneha", last_name: "Kulkarni", acctype: "Loan", branch: "Pune", open_date: "15/03/2021", balance: 200000 },
+  { _id: 3, first_name: "Amit", last_name: "Deshmukh", acctype: "Saving", branch: "Nashik", open_date: "1/1/2020", balance: 75000 },
+  { _id: 4, first_name: "Rohan", last_name: "Joshi", acctype: "Loan", branch: "Pune", open_date: "10/06/2022", balance: 150000 },
+  { _id: 5, first_name: "Sanjay", last_name: "Rao", acctype: "Current", branch: "Mumbai", open_date: "1/1/2020", balance: 90000 }
+]);
+
+// Insert 5 Transactions
+db.transactions.insertMany([
+  { _id: 101, cust_id: 1, type: "Deposit", amount: 10000, date: "10/01/2023" },
+  { _id: 102, cust_id: 2, type: "EMI", amount: 5000, date: "12/01/2023" },
+  { _id: 103, cust_id: 3, type: "Withdraw", amount: 2000, date: "15/01/2023" },
+  { _id: 104, cust_id: 4, type: "EMI", amount: 8000, date: "18/01/2023" },
+  { _id: 105, cust_id: 5, type: "Deposit", amount: 25000, date: "20/01/2023" }
+]);
+
+// a. List names of all customers whose first name starts with "S"
+db.customers.find({ first_name: /^S/ }, { _id: 0, first_name: 1, last_name: 1 });
+
+// b. List all customers who opened an account on "1/1/2020" in "Pune" branch
+db.customers.find({ open_date: "1/1/2020", branch: "Pune" });
+
+// c. List the names of customers where acctype = "Saving"
+db.customers.find({ acctype: "Saving" }, { _id: 0, first_name: 1, last_name: 1 });
+
+// d. Count total no. of loan account holders of "Pune" branch
+db.customers.countDocuments({ acctype: "Loan", branch: "Pune" });
+
+```
+
+---
+
+## Slip 8
+
+
+
+### Q1. Bootstrap Buttons with Different Styles (10 Marks)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bootstrap Buttons</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container mt-5">
+    <h2 class="mb-3">Bootstrap Button Styles</h2>
+    <button type="button" class="btn btn-secondary">Secondary</button>
+    <button type="button" class="btn btn-primary">Primary</button>
+    <button type="button" class="btn btn-success">Success</button>
+    <button type="button" class="btn btn-danger">Error</button>
+    <button type="button" class="btn btn-info">Info</button>
+    <button type="button" class="btn btn-warning">Warning</button>
+    <button type="button" class="btn btn-danger">Danger</button>
+  </div>
+</body>
+</html>
+
+```
+
+### Q2. MongoDB – Inventory & Warehouses (16 Marks)
+
+```javascript
+use inventoryDB
+
+// Insert 5 Items
+db.items.insertMany([
+  { _id: 1, name: "Planner", qty: 40, status: "A", height: 10, tags: ["office", "paper"] },
+  { _id: 2, name: "Notebook", qty: 350, status: "A", height: 12, tags: ["school", "paper", "ruled"] },
+  { _id: 3, name: "Marker", qty: 30, status: "B", height: 6, tags: ["office", "ink", "board", "color", "pen", "stationery"] },
+  { _id: 4, name: "Folder", qty: 45, status: "C", height: 14, tags: ["office", "plastic"] },
+  { _id: 5, name: "Stapler", qty: 420, status: "B", height: 5, tags: ["metal", "office"] }
+]);
+
+// Insert 5 Warehouses
+db.warehouses.insertMany([
+  { _id: 101, name: "Pune Central", stock: [{ item: "Planner", qty: 15 }, { item: "Notebook", qty: 200 }] },
+  { _id: 102, name: "Mumbai West", stock: [{ item: "Planner", qty: 25 }, { item: "Marker", qty: 30 }] },
+  { _id: 103, name: "Nashik Hub", stock: [{ item: "Planner", qty: 10 }, { item: "Folder", qty: 45 }] },
+  { _id: 104, name: "Nagpur Depot", stock: [{ item: "Stapler", qty: 420 }] },
+  { _id: 105, name: "Thane Store", stock: [{ item: "Notebook", qty: 150 }] }
+]);
+
+// a. List all items where qty is greater than 300
+db.items.find({ qty: { $gt: 300 } });
+
+// b. List all items which have tags less than 5
+db.items.find({ $expr: { $lt: [{ $size: "$tags" }, 5] } });
+
+// c. List all items having status = "B" OR (qty < 50 AND height > 8)
+db.items.find({
+  $or: [
+    { status: "B" },
+    { qty: { $lt: 50 }, height: { $gt: 8 } }
+  ]
+});
+
+// d. Find all warehouses that keep item "Planner" with in-stock quantity < 20
+db.warehouses.find(
+  { stock: { $elemMatch: { item: "Planner", qty: { $lt: 20 } } } },
+  { _id: 0, name: 1, stock: 1 }
+);
+
+```
+
+---
+
+## Slip 9
+
+
+
+### Q1. HTML5 Student Registration Form (search, email, date, etc.) (10 Marks)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>College Admission Registration</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f9f9f9; padding: 20px; }
+    form { width: 420px; margin: auto; background: white; padding: 20px; border: 1px solid #ccc; border-radius: 8px; }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    input, select { width: 95%; padding: 8px; margin-top: 4px; }
+    button { margin-top: 15px; padding: 10px 18px; }
+  </style>
+</head>
+<body>
+  <form>
+    <h2>Student Admission Form</h2>
+    <label>Search Course:</label>
+    <input type="search" placeholder="Search M.Sc., B.Sc., etc.">
+
+    <label>Full Name:</label>
+    <input type="text" required placeholder="Enter full name">
+
+    <label>Email ID:</label>
+    <input type="email" required placeholder="student@example.com">
+
+    <label>Date of Birth:</label>
+    <input type="date" required>
+
+    <label>Mobile Number:</label>
+    <input type="tel" pattern="[0-9]{10}" placeholder="10-digit mobile">
+
+    <label>Percentage (12th / Graduation):</label>
+    <input type="number" min="0" max="100" step="0.1">
+
+    <label>Portfolio / LinkedIn URL:</label>
+    <input type="url" placeholder="https://...">
+
+    <button type="submit">Register</button>
+    <button type="reset">Reset</button>
+  </form>
+</body>
+</html>
+
+```
+
+### Q2. MongoDB – Customer Loan Information (16 Marks)
+
+```javascript
+use loanDB
+
+// Insert 10 Customers
+db.customers.insertMany([
+  { _id: 1, name: "Deepak Joshi", city: "Pimpri", address: "Sector 5, Pimpri" },
+  { _id: 2, name: "Mr. Patil", city: "Pimpri", address: "Old Sangvi, Pimpri" },
+  { _id: 3, name: "Dinesh Kale", city: "Pune", address: "Kothrud, Pune" },
+  { _id: 4, name: "Sneha Rao", city: "Pimpri", address: "Chinchwad, Pimpri" },
+  { _id: 5, name: "Amit Shah", city: "Mumbai", address: "Dadar, Mumbai" },
+  { _id: 6, name: "Devika Nair", city: "Nashik", address: "College Rd, Nashik" },
+  { _id: 7, name: "Rohan Verma", city: "Pimpri", address: "Akurdi, Pimpri" },
+  { _id: 8, name: "Priya Mehta", city: "Pune", address: "Wakad, Pune" },
+  { _id: 9, name: "Vikram Singh", city: "Pimpri", address: "Nigdi, Pimpri" },
+  { _id: 10, name: "Neha Gupta", city: "Pune", address: "Baner, Pune" }
+]);
+
+// Insert 10 Loans
+db.loans.insertMany([
+  { _id: 101, cust_id: 1, loan_type: "Home", loan_amt: 500000 },
+  { _id: 102, cust_id: 2, loan_type: "Car", loan_amt: 250000 },
+  { _id: 103, cust_id: 3, loan_type: "Personal", loan_amt: 80000 },
+  { _id: 104, cust_id: 4, loan_type: "Education", loan_amt: 300000 },
+  { _id: 105, cust_id: 5, loan_type: "Business", loan_amt: 900000 },
+  { _id: 106, cust_id: 6, loan_type: "Gold", loan_amt: 120000 },
+  { _id: 107, cust_id: 7, loan_type: "Home", loan_amt: 650000 },
+  { _id: 108, cust_id: 8, loan_type: "Personal", loan_amt: 95000 },
+  { _id: 109, cust_id: 9, loan_type: "Car", loan_amt: 400000 },
+  { _id: 110, cust_id: 10, loan_type: "Education", loan_amt: 180000 }
+]);
+
+// a. List all customers whose name starts with 'D'
+db.customers.find({ name: /^D/ });
+
+// b. List names of customers in descending order who took a loan from Pimpri city
+db.customers.find({ city: "Pimpri" }, { _id: 0, name: 1 }).sort({ name: -1 });
+
+// c. Display customer details having maximum loan amount
+db.loans.aggregate([
+  { $sort: { loan_amt: -1 } },
+  { $limit: 1 },
+  { $lookup: { from: "customers", localField: "cust_id", foreignField: "_id", as: "customer" } },
+  { $unwind: "$customer" },
+  { $project: { _id: 0, loan_amt: 1, customer: 1 } }
+]);
+
+// d. Update address of customer "Mr. Patil" whose loan_amt > 100000
+var patil = db.customers.findOne({ name: "Mr. Patil" });
+if (patil && db.loans.findOne({ cust_id: patil._id, loan_amt: { $gt: 100000 } })) {
+  db.customers.updateOne(
+    { _id: patil._id },
+    { $set: { address: "New Pimple Saudagar, Pune" } }
+  );
+}
+
+```
+
+---
+
+## Slip 10
+
+
+
+### Q1. CSS Transition Properties, Delay, and Duration (10 Marks)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Transitions</title>
+  <style>
+    .box {
+      width: 150px;
+      height: 150px;
+      background-color: #3498db;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      margin: 80px auto;
+      transition-property: width, height, background-color, transform;
+      transition-duration: 2s;
+      transition-delay: 0.5s;
+      transition-timing-function: ease-in-out;
+    }
+    .box:hover {
+      width: 280px;
+      height: 200px;
+      background-color: #2ecc71;
+      transform: rotate(15deg);
+    }
+  </style>
+</head>
+<body>
+  <div class="box">Hover Here</div>
+</body>
+</html>
+
+```
+
+### Q2. MongoDB – Online Shopping Information (16 Marks)
+
+```javascript
+use shoppingDB
+
+// Insert 5 Products
+db.products.insertMany([
+  { _id: 1, name: "Galaxy S24", brand: "Samsung", warranty_years: 1, rating: 4.8 },
+  { _id: 2, name: "MacBook Air", brand: "Apple", warranty_years: 1, rating: 4.9 },
+  { _id: 3, name: "Bravia TV", brand: "Sony", warranty_years: 2, rating: 4.6 },
+  { _id: 4, name: "IdeaPad Slim", brand: "Lenovo", warranty_years: 1, rating: 4.5 },
+  { _id: 5, name: "Whirlpool Fridge", brand: "Whirlpool", warranty_years: 3, rating: 4.3 }
+]);
+
+// Insert 5 Customers / Purchases
+db.customers.insertMany([
+  { _id: 101, name: "Aditya", city: "Pune", purchase_date: "15/08/2023", billamt: 75000, product_id: 1 },
+  { _id: 102, name: "Riya", city: "Mumbai", purchase_date: "15/08/2023", billamt: 95000, product_id: 2 },
+  { _id: 103, name: "Karan", city: "Pune", purchase_date: "20/08/2023", billamt: 40000, product_id: 4 },
+  { _id: 104, name: "Meera", city: "Pune", purchase_date: "10/09/2023", billamt: 62000, product_id: 3 },
+  { _id: 105, name: "Suresh", city: "Nashik", purchase_date: "15/08/2023", billamt: 28000, product_id: 5 }
+]);
+
+// a. List the names of products whose warranty period is one year
+db.products.find({ warranty_years: 1 }, { _id: 0, name: 1 });
+
+// b. List the customers who made a purchase on "15/08/2023"
+db.customers.find({ purchase_date: "15/08/2023" }, { _id: 0, name: 1, purchase_date: 1 });
+
+// c. Display the names of products with brand which have highest rating
+db.products.find({}, { _id: 0, name: 1, brand: 1, rating: 1 }).sort({ rating: -1 }).limit(1);
+
+// d. Display customers who stay in "Pune" city and billamt > 50000
+db.customers.find({ city: "Pune", billamt: { $gt: 50000 } });
+
+```
+
+---
+
+Reply **"next"** for **Slips 11 to 15** (which completes MongoDB and starts Neo4j/Cypher).
+Here are the complete solutions for **Slips 11 to 15**.
+
+---
+
+## Slip 11
+
+
+
+### Q1. HTML Three-Frame Web Page (10 Marks)
+
+Save these as separate HTML files in the same folder and open `index.html`.
+
+**`index.html`**
+
+```html
+<!DOCTYPE html>
+<html>
+<head><title>Company Portal</title></head>
+<frameset rows="20%, 80%">
+  <frame src="header.html" name="topFrame">
+  <frameset cols="25%, 75%">
+    <frame src="menu.html" name="leftFrame">
+    <frame src="it.html" name="rightFrame">
+  </frameset>
+</frameset>
+</html>
+
+```
+
+**`header.html`**
+
+```html
+<!DOCTYPE html>
+<html>
+<body style="background:#2c3e50; color:white; text-align:center; font-family:Arial;">
+  <h1>TechNova Solutions Pvt. Ltd.</h1>
+</body>
+</html>
+
+```
+
+**`menu.html`**
+
+```html
+<!DOCTYPE html>
+<html>
+<body style="font-family:Arial; background:#ecf0f1;">
+  <h3>Departments</h3>
+  <ul>
+    <li><a href="it.html" target="rightFrame">IT Department</a></li>
+    <li><a href="hr.html" target="rightFrame">HR Department</a></li>
+    <li><a href="sales.html" target="rightFrame">Sales Department</a></li>
+  </ul>
+</body>
+</html>
+
+```
+
+**`it.html`** *(create similar simple files for `hr.html` and `sales.html`)*
+
+```html
+<!DOCTYPE html>
+<html>
+<body style="font-family:Arial; padding:20px;">
+  <h2>IT Department</h2>
+  <p>Handles software development, cloud infrastructure, and cybersecurity.</p>
+</body>
+</html>
+
+```
+
+### Q2. MongoDB – Sales System (16 Marks)
+
+```javascript
+use salesDB
+
+// Insert 5 Products
+db.products.insertMany([
+  { _id: 1, name: "Laptop", price: 55000, stock: 20 },
+  { _id: 2, name: "Smartphone", price: 25000, stock: 50 },
+  { _id: 3, name: "Headphones", price: 3000, stock: 100 },
+  { _id: 4, name: "Monitor", price: 15000, stock: 30 },
+  { _id: 5, name: "Keyboard", price: 1500, stock: 80 }
+]);
+
+// Insert 5 Customers
+db.customers.insertMany([
+  { _id: 101, name: "Mr. Rajiv", city: "Pune" },
+  { _id: 102, name: "Ms. Sneha", city: "Mumbai" },
+  { _id: 103, name: "Mr. Amit", city: "Nashik" },
+  { _id: 104, name: "Ms. Priya", city: "Pune" },
+  { _id: 105, name: "Mr. Vikram", city: "Nagpur" }
+]);
+
+// Insert 5 Orders
+db.orders.insertMany([
+  { _id: 201, cust_id: 101, product_id: 1, value: 55000, status: "Processed" },
+  { _id: 202, cust_id: 101, product_id: 3, value: 3000, status: "Processed" },
+  { _id: 203, cust_id: 102, product_id: 2, value: 25000, status: "Pending" },
+  { _id: 204, cust_id: 103, product_id: 4, value: 15000, status: "Processed" },
+  { _id: 205, cust_id: 104, product_id: 1, value: 55000, status: "Pending" }
+]);
+
+// Insert 5 Invoices
+db.invoices.insertMany([
+  { _id: 301, order_id: 201, date: "10/10/2025", amount: 55000 },
+  { _id: 302, order_id: 202, date: "12/10/2025", amount: 3000 },
+  { _id: 303, order_id: 204, date: "14/10/2025", amount: 15000 },
+  { _id: 304, order_id: 206, date: "15/10/2025", amount: 12000 },
+  { _id: 305, order_id: 207, date: "16/10/2025", amount: 8000 }
+]);
+
+// a. List all products in the inventory
+db.products.find();
+
+// b. List the details of orders with a value > 20000
+db.orders.find({ value: { $gt: 20000 } });
+
+// c. List all orders which have not been processed (invoice not generated)
+db.orders.aggregate([
+  { $lookup: { from: "invoices", localField: "_id", foreignField: "order_id", as: "inv" } },
+  { $match: { inv: { $size: 0 } } }
+]);
+
+// d. List all orders along with their invoice for "Mr. Rajiv"
+db.customers.aggregate([
+  { $match: { name: "Mr. Rajiv" } },
+  { $lookup: { from: "orders", localField: "_id", foreignField: "cust_id", as: "order" } },
+  { $unwind: "$order" },
+  { $lookup: { from: "invoices", localField: "order._id", foreignField: "order_id", as: "invoice" } },
+  { $project: { _id: 0, name: 1, order: 1, invoice: 1 } }
+]);
+
+```
+
+---
+
+## Slip 12
+
+
+
+### Q1. HTML Form for Departmental Store Customer Registration (10 Marks)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Departmental Store Registration</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    form { width: 420px; margin: auto; padding: 20px; border: 1px solid #ccc; border-radius: 6px; }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    input[type="text"], input[type="tel"], select, textarea { width: 95%; padding: 6px; margin-top: 4px; }
+    .btn-group { margin-top: 15px; }
+  </style>
+</head>
+<body>
+  <form>
+    <h2>Customer Registration</h2>
+    <label>Customer Name:</label>
+    <input type="text" required>
+
+    <label>Contact No:</label>
+    <input type="tel" pattern="[0-9]{10}" required>
+
+    <label>Gender:</label>
+    <input type="radio" name="gender" value="Male"> Male
+    <input type="radio" name="gender" value="Female"> Female
+    <input type="radio" name="gender" value="Other"> Other
+
+    <label>Preferred Days of Purchasing:</label>
+    <input type="checkbox" value="Weekdays"> Weekdays
+    <input type="checkbox" value="Saturday"> Saturday
+    <input type="checkbox" value="Sunday"> Sunday
+
+    <label>Favorite Item:</label>
+    <select>
+      <option>Groceries</option>
+      <option>Electronics</option>
+      <option>Apparel</option>
+      <option>Home Decor</option>
+    </select>
+
+    <label>Suggestions:</label>
+    <textarea rows="3"></textarea>
+
+    <div class="btn-group">
+      <input type="submit" value="Submit">
+      <input type="reset" value="Reset">
+    </div>
+  </form>
+</body>
+</html>
+
+```
+
+### Q2. MongoDB – Online Movie Information (16 Marks)
+
+```javascript
+use movieDB
+
+// Insert 5 Actors
+db.actors.insertMany([
+  { _id: 1, name: "Akshay" },
+  { _id: 2, name: "Paresh Rawal" },
+  { _id: 3, name: "Suniel Shetty" },
+  { _id: 4, name: "Shahrukh" },
+  { _id: 5, name: "Deepika" }
+]);
+
+// Insert 5 Producers
+db.producers.insertMany([
+  { _id: 101, name: "Karan Johar", company: "Dharma" },
+  { _id: 102, name: "Sajid Nadiadwala", company: "NGE" },
+  { _id: 103, name: "Aditya Chopra", company: "YRF" },
+  { _id: 104, name: "Farhan Akhtar", company: "Excel" },
+  { _id: 105, name: "Rohit Shetty", company: "RSP" }
+]);
+
+// Insert 5 Movies
+db.movies.insertMany([
+  { _id: 201, title: "Hera Pheri", year: 2023, budget: 80, actors: ["Akshay", "Paresh Rawal", "Suniel Shetty"], producers: [101, 102] },
+  { _id: 202, title: "Sooryavanshi", year: 2023, budget: 160, actors: ["Akshay", "Katrina"], producers: [101, 105] },
+  { _id: 203, title: "Pathaan", year: 2023, budget: 250, actors: ["Shahrukh", "Deepika"], producers: [103] },
+  { _id: 204, title: "Jawan", year: 2023, budget: 300, actors: ["Shahrukh", "Deepika"], producers: [103, 104] },
+  { _id: 205, title: "Housefull", year: 2022, budget: 120, actors: ["Akshay", "Deepika"], producers: [102] }
+]);
+
+// a. List the names of movies with the highest budget
+db.movies.find({}, { _id: 0, title: 1, budget: 1 }).sort({ budget: -1 }).limit(1);
+
+// b. Display details of producer who produced more than one movie in a year
+db.movies.aggregate([
+  { $unwind: "$producers" },
+  { $group: { _id: { producer: "$producers", year: "$year" }, count: { $sum: 1 } } },
+  { $match: { count: { $gt: 1 } } },
+  { $lookup: { from: "producers", localField: "_id.producer", foreignField: "_id", as: "producer_details" } },
+  { $project: { _id: 0, year: "$_id.year", count: 1, producer_details: 1 } }
+]);
+
+// c. List names of actors who acted in at least one movie in which 'Akshay' acted
+db.movies.aggregate([
+  { $match: { actors: "Akshay" } },
+  { $unwind: "$actors" },
+  { $match: { actors: { $ne: "Akshay" } } },
+  { $group: { _id: "$actors" } }
+]);
+
+// d. List the names of movies produced by more than one producer
+db.movies.find({ $expr: { $gt: [{ $size: "$producers" }, 1] } }, { _id: 0, title: 1 });
+
+```
+
+---
+
+## Slip 13
+
+
+
+### Q1. HTML5 Semantic Tags Web Page (10 Marks)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HTML5 Semantic Layout</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; }
+    header, footer { background: #2c3e50; color: white; text-align: center; padding: 15px; }
+    nav { background: #34495e; padding: 10px; text-align: center; }
+    nav a { color: white; margin: 0 15px; text-decoration: none; }
+    .container { display: flex; padding: 20px; }
+    section { flex: 3; padding-right: 20px; }
+    aside { flex: 1; background: #ecf0f1; padding: 15px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Computer Science Department</h1>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#events">Events</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="container">
+    <section>
+      <h2>Annual Tech Fest 2026</h2>
+      <p>Students from all classes participate in Programming, Web Design, and E-Rangoli competitions.</p>
+    </section>
+
+    <aside>
+      <h3>Quick Links</h3>
+      <ul>
+        <li>Exam Timetable</li>
+        <li>Lab Manuals</li>
+        <li>Results</li>
+      </ul>
+    </aside>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Savitribai Phule Pune University Student Portal</p>
+  </footer>
+</body>
+</html>
+
+```
+
+### Q2. MongoDB – Student Competition Information (16 Marks)
+
+```javascript
+use competitionDB
+
+// Insert 10 Competitions
+db.competitions.insertMany([
+  { _id: 1, name: "Programming", participants: 40 },
+  { _id: 2, name: "E-Rangoli", participants: 25 },
+  { _id: 3, name: "Quiz", participants: 30 },
+  { _id: 4, name: "Web Design", participants: 20 },
+  { _id: 5, name: "Debate", participants: 15 },
+  { _id: 6, name: "Poster Making", participants: 18 },
+  { _id: 7, name: "Gaming", participants: 50 },
+  { _id: 8, name: "Robotics", participants: 12 },
+  { _id: 9, name: "Chess", participants: 22 },
+  { _id: 10, name: "Photography", participants: 28 }
+]);
+
+// Insert 10 Students
+db.students.insertMany([
+  { _id: 101, name: "Aarav", class: "FY", competition: "Programming", rank: 1 },
+  { _id: 102, name: "Sneha", class: "SY", competition: "Programming", rank: 2 },
+  { _id: 103, name: "Rohan", class: "TY", competition: "Programming", rank: 3 },
+  { _id: 104, name: "Priya", class: "FY", competition: "E-Rangoli", rank: 1 },
+  { _id: 105, name: "Neha", class: "FY", competition: "E-Rangoli", rank: 2 },
+  { _id: 106, name: "Karan", class: "SY", competition: "E-Rangoli", rank: 3 },
+  { _id: 107, name: "Vikram", class: "TY", competition: "Quiz", rank: 1 },
+  { _id: 108, name: "Meera", class: "SY", competition: "Quiz", rank: 2 },
+  { _id: 109, name: "Amit", class: "FY", competition: "Programming", rank: 4 },
+  { _id: 110, name: "Pooja", class: "TY", competition: "Quiz", rank: 3 }
+]);
+
+// a. Display average no. of students participating in each competition
+db.competitions.aggregate([
+  { $group: { _id: null, avg_participants: { $avg: "$participants" } } }
+]);
+
+// b. Find the number of students for Programming competition
+db.students.countDocuments({ competition: "Programming" });
+
+// c. Display the names of first three winners of each competition
+db.students.find({ rank: { $lte: 3 } }, { _id: 0, competition: 1, name: 1, rank: 1 }).sort({ competition: 1, rank: 1 });
+
+// d. Display students from class 'FY' who participated in 'E-Rangoli' Competition
+db.students.find({ class: "FY", competition: "E-Rangoli" }, { _id: 0, name: 1, class: 1, competition: 1 });
+
+```
+
+---
+
+## Slip 14
+
+
+
+### Q1. HTML Form for Travel Plan Booking (10 Marks)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Travel Plan Booking</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    form { width: 420px; margin: auto; padding: 20px; border: 1px solid #bbb; border-radius: 6px; }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    input[type="text"], input[type="tel"], textarea, select { width: 95%; padding: 6px; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <form>
+    <h2>Book Your Travel Plan</h2>
+    <label>Name:</label>
+    <input type="text" required>
+
+    <label>Address:</label>
+    <textarea rows="2" required></textarea>
+
+    <label>Contact No:</label>
+    <input type="tel" pattern="[0-9]{10}" required>
+
+    <label>Gender:</label>
+    <input type="radio" name="gender" value="Male"> Male
+    <input type="radio" name="gender" value="Female"> Female
+
+    <label>Preferred Season:</label>
+    <input type="checkbox" value="Summer"> Summer
+    <input type="checkbox" value="Winter"> Winter
+    <input type="checkbox" value="Monsoon"> Monsoon
+
+    <label>Location Type:</label>
+    <select>
+      <option>Hill Station</option>
+      <option>Beach</option>
+      <option>Historical</option>
+      <option>Wildlife Sanctuary</option>
+    </select>
+
+    <br><br>
+    <input type="submit" value="Submit">
+    <input type="reset" value="Reset">
+  </form>
+</body>
+</html>
+
+```
+
+### Q2. Neo4j / Cypher – Government Scholarships (16 Marks)
+
+**1. High-Level Graph Model**
+
+* **Nodes:** `(:Student {name, category})`, `(:Scholarship {name, category, income_limit})`
+* **Relationships:** `(:Student)-[:APPLIED_FOR {year}]->(:Scholarship)`, `(:Student)-[:BENEFITTED_BY {year}]->(:Scholarship)`, `(:Student)-[:RECOMMENDED]->(:Scholarship)`
+
+**2. Create Nodes & Relationships**
+
+```cypher
+CREATE (s1:Student {name: "Rahul", category: "OBC"}),
+       (s2:Student {name: "Sneha", category: "OBC"}),
+       (s3:Student {name: "Amit", category: "SC"}),
+       (sc1:Scholarship {name: "Post Matric OBC", category: "OBC", income_limit: 800000}),
+       (sc2:Scholarship {name: "Rajarshi Shahu", category: "OBC", income_limit: 600000}),
+       (sc3:Scholarship {name: "National Merit", category: "Open", income_limit: 500000})
+
+CREATE (s1)-[:BENEFITTED_BY {year: "2020-2021"}]->(sc1),
+       (s2)-[:BENEFITTED_BY {year: "2020-2021"}]->(sc1),
+       (s3)-[:BENEFITTED_BY {year: "2021-2022"}]->(sc3),
+       (s1)-[:RECOMMENDED]->(sc1),
+       (s2)-[:RECOMMENDED]->(sc1);
+
+```
+
+**3. Cypher Queries**
+
+```cypher
+// a. List the names of scholarships for OBC category
+MATCH (sc:Scholarship {category: "OBC"})
+RETURN sc.name;
+
+// b. Count no. of students benefitted by "Post Matric OBC" scholarship in year 2020-2021
+MATCH (s:Student)-[r:BENEFITTED_BY {year: "2020-2021"}]->(sc:Scholarship {name: "Post Matric OBC"})
+RETURN count(s) AS student_count;
+
+// c. Update the income limit for "Post Matric OBC" scholarship
+MATCH (sc:Scholarship {name: "Post Matric OBC"})
+SET sc.income_limit = 1000000
+RETURN sc;
+
+// d. List the most popular scholarship
+MATCH (s:Student)-[:BENEFITTED_BY]->(sc:Scholarship)
+RETURN sc.name, count(s) AS beneficiaries
+ORDER BY beneficiaries DESC
+LIMIT 1;
+
+```
+
+---
+
+## Slip 15
+
+
+
+### Q1. Bootstrap Registration Form (10 Marks)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration Form</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <div class="container mt-4">
+    <div class="card p-4 mx-auto" style="max-width: 550px;">
+      <h3 class="text-center mb-4">Registration Form</h3>
+      <form>
+        <div class="mb-3 row">
+          <label class="col-sm-4 col-form-label">First Name</label>
+          <div class="col-sm-8"><input type="text" class="form-control" placeholder="First Name"></div>
+        </div>
+        <div class="mb-3 row">
+          <label class="col-sm-4 col-form-label">Last Name</label>
+          <div class="col-sm-8"><input type="text" class="form-control" placeholder="Last Name"></div>
+        </div>
+        <div class="mb-3 row">
+          <label class="col-sm-4 col-form-label">Department/Office</label>
+          <div class="col-sm-8">
+            <select class="form-select">
+              <option selected>Select your Department/Office</option>
+              <option>Computer Science</option>
+              <option>IT</option>
+              <option>Admin</option>
+            </select>
+          </div>
+        </div>
+        <div class="mb-3 row">
+          <label class="col-sm-4 col-form-label">Username</label>
+          <div class="col-sm-8"><input type="text" class="form-control" placeholder="Username"></div>
+        </div>
+        <div class="mb-3 row">
+          <label class="col-sm-4 col-form-label">Password</label>
+          <div class="col-sm-8"><input type="password" class="form-control" placeholder="Password"></div>
+        </div>
+        <div class="mb-3 row">
+          <label class="col-sm-4 col-form-label">Confirm Password</label>
+          <div class="col-sm-8"><input type="password" class="form-control" placeholder="Confirm Password"></div>
+        </div>
+        <div class="mb-3 row">
+          <label class="col-sm-4 col-form-label">E-Mail Address</label>
+          <div class="col-sm-8"><input type="email" class="form-control" placeholder="E-Mail Address"></div>
+        </div>
+        <div class="mb-3 row">
+          <label class="col-sm-4 col-form-label">Contact No.</label>
+          <div class="col-sm-8"><input type="tel" class="form-control" placeholder="(639)"></div>
+        </div>
+        <div class="text-center">
+          <button type="submit" class="btn btn-warning px-4 fw-bold">SUBMIT</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
+
+```
+
+### Q2. Neo4j / Cypher – Movie & Actors System (16 Marks)
+
+**1. High-Level Graph Model**
+
+* **Nodes:** `(:Movie {title, business_cr, awards})`, `(:Actor {name})`
+* **Relationships:** `(:Actor)-[:ACTED_IN]->(:Movie)`
+
+**2. Create Nodes & Relationships**
+
+```cypher
+CREATE (a1:Actor {name: "Shahrukh Khan"}),
+       (a2:Actor {name: "Deepika Padukone"}),
+       (a3:Actor {name: "Ranbir Kapoor"}),
+       (m1:Movie {title: "Jawan", business_cr: 1100, awards: 5}),
+       (m2:Movie {title: "Pathaan", business_cr: 1050, awards: 3}),
+       (m3:Movie {title: "Animal", business_cr: 900, awards: 2})
+
+CREATE (a1)-[:ACTED_IN]->(m1),
+       (a2)-[:ACTED_IN]->(m1),
+       (a1)-[:ACTED_IN]->(m2),
+       (a2)-[:ACTED_IN]->(m2),
+       (a3)-[:ACTED_IN]->(m3);
+
+```
+
+**3. Cypher Queries**
+
+```cypher
+// a. Find movie which made highest business
+MATCH (m:Movie)
+RETURN m.title, m.business_cr
+ORDER BY m.business_cr DESC
+LIMIT 1;
+
+// b. Display details of movie along with actors
+MATCH (a:Actor)-[:ACTED_IN]->(m:Movie)
+RETURN m.title, m.business_cr, collect(a.name) AS actors;
+
+// c. List all the movies of "Shahrukh Khan"
+MATCH (:Actor {name: "Shahrukh Khan"})-[:ACTED_IN]->(m:Movie)
+RETURN m.title;
+
+// d. Display all movies having more than 2 awards received
+MATCH (m:Movie)
+WHERE m.awards > 2
+RETURN m.title, m.awards;
+
+```
+
+---
+
+Reply **"next"** for **Slips 16 to 20**. 
+
+Here are the complete solutions for the final batch, **Slips 21 to 25**.
+
+---
+
+## Slip 21
+
+
+
+### Q1. CSS3 Student Registration Form (Compulsory Fields Highlighted & Validation Message) (10 Marks)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Registration Form</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f2f5; padding: 20px; }
+    form {
+      width: 400px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input {
+      width: 95%;
+      padding: 8px;
+      margin-top: 4px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    /* Highlight compulsory fields */
+    input:required {
+      border-left: 5px solid #e74c3c;
+      background-color: #fff6f6;
+    }
+    input:required:valid {
+      border-left: 5px solid #2ecc71;
+      background-color: #f4fff6;
+    }
+    .msg { font-size: 12px; color: #e74c3c; display: none; }
+    input:invalid:focus + .msg { display: block; }
+    button { margin-top: 18px; padding: 10px 20px; background: #2980b9; color: white; border: none; border-radius: 4px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <form onsubmit="alert('Registration submitted successfully!'); return false;">
+    <h2>Student Registration</h2>
+    <p style="font-size: 13px; color: #e74c3c;">* Fields highlighted in red are compulsory</p>
+
+    <label>Full Name *</label>
+    <input type="text" required placeholder="Enter your name">
+    <span class="msg">Please enter your full name.</span>
+
+    <label>Email ID *</label>
+    <input type="email" required placeholder="student@example.com">
+    <span class="msg">Please enter a valid email address.</span>
+
+    <label>Phone Number (Optional)</label>
+    <input type="tel" placeholder="10-digit mobile">
+
+    <label>Course *</label>
+    <input type="text" required placeholder="e.g., M.Sc. CS">
+    <span class="msg">Course name is required.</span>
+
+    <button type="submit">Register</button>
+  </form>
+</body>
+</html>
+
+```
+
+### Q2. Neo4j / Cypher – Medical Information System (16 Marks)
+
+**1. High-Level Graph Model**
+
+* **Nodes:** `(:Medicine {name})`, `(:Product {type})`, `(:State {name})`
+* **Relationships:** `(:Medicine)-[:MANUFACTURES]->(:Product)`, `(:Medicine)-[:USED_IN {usage_pct}]->(:State)`
+
+**2. Create Nodes & Relationships**
+
+```cypher
+CREATE (m1:Medicine {name: "Dr. Reddy"}),
+       (m2:Medicine {name: "Cipla"}),
+       (m3:Medicine {name: "SunPharma"}),
+       (p1:Product {type: "Tablet"}),
+       (p2:Product {type: "Syrup"}),
+       (p3:Product {type: "Powder"}),
+       (s1:State {name: "Rajasthan"}),
+       (s2:State {name: "Gujarat"}),
+       (s3:State {name: "Maharashtra"})
+
+CREATE (m1)-[:MANUFACTURES]->(p1),
+       (m1)-[:MANUFACTURES]->(p3),
+       (m2)-[:MANUFACTURES]->(p1),
+       (m2)-[:MANUFACTURES]->(p2),
+       (m3)-[:MANUFACTURES]->(p3),
+       (m1)-[:USED_IN {usage_pct: 95}]->(s1),
+       (m2)-[:USED_IN {usage_pct: 92}]->(s2),
+       (m3)-[:USED_IN {usage_pct: 70}]->(s1),
+       (m1)-[:USED_IN {usage_pct: 40}]->(s2);
+
+```
+
+**3. Cypher Queries**
+
+```cypher
+// a. List the names of different medicines considered in your graph
+MATCH (m:Medicine)
+RETURN m.name;
+
+// b. List the medicines that are highly used (>= 90%) in Rajasthan
+MATCH (m:Medicine)-[r:USED_IN]->(:State {name: "Rajasthan"})
+WHERE r.usage_pct >= 90
+RETURN m.name, r.usage_pct;
+
+// c. List the highly used tablet in Gujarat
+MATCH (m:Medicine)-[:MANUFACTURES]->(:Product {type: "Tablet"}),
+      (m)-[r:USED_IN]->(:State {name: "Gujarat"})
+WHERE r.usage_pct >= 90
+RETURN m.name, r.usage_pct;
+
+// d. List the medicine names manufacturing "Powder"
+MATCH (m:Medicine)-[:MANUFACTURES]->(:Product {type: "Powder"})
+RETURN m.name;
+
+```
+
+---
+
+## Slip 22
+
+
+
+### Q1. 3D Text with Text-Shadow, Text-Overflow, and Word-Wrap (10 Marks)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>3D Text & Text Effects</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 30px; background: #f4f4f4; }
+    .text-3d {
+      font-size: 56px;
+      font-weight: bold;
+      color: #2980b9;
+      text-shadow:
+        1px 1px 0 #1f618d,
+        2px 2px 0 #1f618d,
+        3px 3px 0 #154360,
+        4px 4px 0 #154360,
+        5px 5px 8px rgba(0,0,0,0.4);
+    }
+    .overflow-box {
+      width: 220px;
+      border: 2px solid #333;
+      padding: 10px;
+      margin-top: 20px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: white;
+    }
+    .wrap-box {
+      width: 220px;
+      border: 2px solid #333;
+      padding: 10px;
+      margin-top: 20px;
+      word-wrap: break-word;
+      background: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="text-3d">3D TEXT EFFECT</div>
+
+  <div class="overflow-box">
+    This is a very long text that will be clipped with an ellipsis using text-overflow.
+  </div>
+
+  <div class="wrap-box">
+    SupercalifragilisticexpialidociousWordThatWrapsProperlyInsideTheContainer.
+  </div>
+</body>
+</html>
+
+```
+
+### Q2. Neo4j / Cypher – Car Showroom Information (16 Marks)
+
+**1. High-Level Graph Model**
+
+* **Nodes:** `(:Car {model})`, `(:Section {name})`, `(:Staff {name})`, `(:Customer {name})`
+* **Relationships:** `(:Section)-[:HAS_CAR]->(:Car)`, `(:Staff)-[:HANDLES]->(:Section)`, `(:Customer)-[:ENQUIRED]->(:Car)`, `(:Customer)-[:PURCHASED]->(:Car)`
+
+**2. Create Nodes & Relationships**
+
+```cypher
+CREATE (c1:Car {model: "Honda City"}),
+       (c2:Car {model: "Creta"}),
+       (c3:Car {model: "Swift"}),
+       (c4:Car {model: "Ertiga"}),
+       (sec1:Section {name: "Sedan Section"}),
+       (sec2:Section {name: "SUV Section"}),
+       (sec3:Section {name: "Hatchback Section"}),
+       (st1:Staff {name: "Mr. Narayan"}),
+       (st2:Staff {name: "Ms. Joshi"}),
+       (cu1:Customer {name: "Amit"}),
+       (cu2:Customer {name: "Sneha"}),
+       (cu3:Customer {name: "Rohan"})
+
+CREATE (sec1)-[:HAS_CAR]->(c1),
+       (sec2)-[:HAS_CAR]->(c2),
+       (sec3)-[:HAS_CAR]->(c3),
+       (sec2)-[:HAS_CAR]->(c4),
+       (st1)-[:HANDLES]->(sec1),
+       (st1)-[:HANDLES]->(sec2),
+       (st2)-[:HANDLES]->(sec3),
+       (cu1)-[:ENQUIRED]->(c1),
+       (cu1)-[:PURCHASED]->(c1),
+       (cu2)-[:ENQUIRED]->(c2),
+       (cu3)-[:ENQUIRED]->(c1),
+       (cu3)-[:PURCHASED]->(c1);
+
+```
+
+**3. Cypher Queries**
+
+```cypher
+// a. List the types of cars available in the showroom
+MATCH (c:Car)
+RETURN c.model;
+
+// b. List the sections handled by Mr. Narayan
+MATCH (:Staff {name: "Mr. Narayan"})-[:HANDLES]->(s:Section)
+RETURN s.name;
+
+// c. List names of customers who have done only enquiry but not made any purchase
+MATCH (cu:Customer)-[:ENQUIRED]->(:Car)
+WHERE NOT (cu)-[:PURCHASED]->(:Car)
+RETURN DISTINCT cu.name;
+
+// d. List the highest-selling car model
+MATCH (cu:Customer)-[:PURCHASED]->(c:Car)
+RETURN c.model, count(cu) AS total_sales
+ORDER BY total_sales DESC
+LIMIT 1;
+
+```
+
+---
+
+## Slip 23
+
+
+
+### Q1. Image in Tiles + Clockwise & Anticlockwise Rotation (10 Marks)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tiled & Rotating Image</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 20px; }
+    .tile-box {
+      width: 450px;
+      height: 180px;
+      margin: 15px auto;
+      border: 2px solid #333;
+      background-image: url("https://via.placeholder.com/80");
+      background-repeat: repeat;
+    }
+    #rot-img {
+      width: 180px;
+      margin: 25px;
+      transition: transform 0.5s ease;
+    }
+    button { padding: 8px 16px; margin: 5px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h3>a. Image in Tiles</h3>
+  <div class="tile-box"></div>
+
+  <h3>b. Rotate Image</h3>
+  <img id="rot-img" src="https://via.placeholder.com/180" alt="Sample"><br>
+  <button onclick="rotateImg(45)">Rotate Clockwise</button>
+  <button onclick="rotateImg(-45)">Rotate Anticlockwise</button>
+
+  <script>
+    let angle = 0;
+    function rotateImg(deg) {
+      angle += deg;
+      document.getElementById("rot-img").style.transform = `rotate(${angle}deg)`;
+    }
+  </script>
+</body>
+</html>
+
+```
+
+### Q2. Neo4j / Cypher – Automobile Information System (16 Marks)
+
+**1. High-Level Graph Model**
+
+* **Nodes:** `(:VehicleType {type, characteristics})`, `(:Customer {name})`
+* **Relationships:** `(:Customer)-[:BOUGHT]->(:VehicleType)`, `(:Customer)-[:RECOMMENDED]->(:VehicleType)`
+
+**2. Create Nodes & Relationships**
+
+```cypher
+CREATE (v1:VehicleType {type: "Two-Wheeler", characteristics: "Fuel efficient, 2 wheels, easy city commute"}),
+       (v2:VehicleType {type: "Four-Wheeler", characteristics: "AC, 4 wheels, high safety, family comfort"}),
+       (v3:VehicleType {type: "Electric", characteristics: "Zero emissions, battery powered"}),
+       (c1:Customer {name: "Aditya"}),
+       (c2:Customer {name: "Priya"}),
+       (c3:Customer {name: "Vikram"})
+
+CREATE (c1)-[:BOUGHT]->(v1),
+       (c1)-[:BOUGHT]->(v2),
+       (c2)-[:BOUGHT]->(v1),
+       (c3)-[:BOUGHT]->(v2),
+       (c1)-[:RECOMMENDED]->(v2),
+       (c2)-[:RECOMMENDED]->(v2),
+       (c3)-[:RECOMMENDED]->(v1);
+
+```
+
+**3. Cypher Queries**
+
+```cypher
+// a. List the characteristics of four-wheeler types
+MATCH (v:VehicleType {type: "Four-Wheeler"})
+RETURN v.characteristics;
+
+// b. List the names of customers who bought a two-wheeler vehicle
+MATCH (c:Customer)-[:BOUGHT]->(:VehicleType {type: "Two-Wheeler"})
+RETURN c.name;
+
+// c. List the customers who bought more than one type of vehicle
+MATCH (c:Customer)-[:BOUGHT]->(v:VehicleType)
+WITH c, count(DISTINCT v) AS vehicle_types
+WHERE vehicle_types > 1
+RETURN c.name, vehicle_types;
+
+// d. List the most recommended vehicle type
+MATCH (c:Customer)-[:RECOMMENDED]->(v:VehicleType)
+RETURN v.type, count(c) AS recommendations
+ORDER BY recommendations DESC
+LIMIT 1;
+
+```
+
+---
+
+## Slip 24
+
+
+
+### Q1. `calendar.html` with Date/Time Input Types (10 Marks)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Calendar Input Types</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 30px; }
+    form { width: 380px; border: 1px solid #ccc; padding: 20px; border-radius: 6px; }
+    div { margin-bottom: 12px; }
+    label { display: inline-block; width: 130px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>Input Types Examples</h2>
+  <form>
+    <div>
+      <label>Date:</label>
+      <input type="date">
+    </div>
+    <div>
+      <label>Datetime:</label>
+      <input type="datetime" placeholder="dd/mm/yyyy hh:mm">
+    </div>
+    <div>
+      <label>Datetime-local:</label>
+      <input type="datetime-local">
+    </div>
+    <div>
+      <label>Month:</label>
+      <input type="month">
+    </div>
+    <div>
+      <label>Time:</label>
+      <input type="time">
+    </div>
+    <div>
+      <label>Week:</label>
+      <input type="week">
+    </div>
+    <input type="submit" value="Submit">
+  </form>
+</body>
+</html>
+
+```
+
+### Q2. Neo4j / Cypher – Library Information System (16 Marks)
+
+**1. High-Level Graph Model**
+
+* **Nodes:** `(:Book {title, type})`, `(:Student {name})`
+* **Relationships:** `(:Student)-[:BOUGHT]->(:Book)`, `(:Student)-[:RECOMMENDED]->(:Book)`
+
+**2. Create Nodes & Relationships**
+
+```cypher
+CREATE (b1:Book {title: "Database Systems", type: "text"}),
+       (b2:Book {title: "Web Technologies", type: "text"}),
+       (b3:Book {title: "Java Complete Reference", type: "reference"}),
+       (b4:Book {title: "CS Bibliography", type: "bibliography"}),
+       (s1:Student {name: "Rohan"}),
+       (s2:Student {name: "Sneha"}),
+       (s3:Student {name: "Karan"})
+
+CREATE (s1)-[:BOUGHT]->(b1),
+       (s1)-[:BOUGHT]->(b3),
+       (s2)-[:BOUGHT]->(b2),
+       (s3)-[:BOUGHT]->(b3),
+       (s3)-[:BOUGHT]->(b4),
+       (s1)-[:RECOMMENDED]->(b1),
+       (s2)-[:RECOMMENDED]->(b2),
+       (s3)-[:RECOMMENDED]->(b3);
+
+```
+
+**3. Cypher Queries**
+
+```cypher
+// a. List the books of type "text"
+MATCH (b:Book {type: "text"})
+RETURN b.title;
+
+// b. List the name of student who bought both "text" and "reference" type books
+MATCH (s:Student)-[:BOUGHT]->(:Book {type: "text"}),
+      (s)-[:BOUGHT]->(:Book {type: "reference"})
+RETURN DISTINCT s.name;
+
+// c. List the most recommended book type
+MATCH (s:Student)-[:RECOMMENDED]->(b:Book)
+RETURN b.type, count(s) AS recommendations
+ORDER BY recommendations DESC
+LIMIT 1;
+
+// d. List the students who bought more than one type of book
+MATCH (s:Student)-[:BOUGHT]->(b:Book)
+WITH s, count(DISTINCT b.type) AS book_types
+WHERE book_types > 1
+RETURN s.name, book_types;
+
+```
+
+---
+
+## Slip 25
+
+
+
+### Q1. HTML5 Entry Form with Internal CSS (10 Marks)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Entry Form</title>
+  <style>
+    body {
+      background-color: #d6eaf8;
+      font-family: Arial, sans-serif;
+    }
+    h1 {
+      text-align: center;
+      color: #1b4f72;
+      font-size: 28px;
+      text-decoration: underline;
+    }
+    form {
+      width: 450px;
+      margin: 20px auto;
+      background-color: #ffffff;
+      padding: 25px;
+      border: 2px solid #2e86c1;
+      border-radius: 8px;
+    }
+    table { width: 100%; }
+    td { padding: 8px; font-size: 15px; color: #2c3e50; }
+    input[type="text"], input[type="number"], input[type="password"], textarea, select {
+      width: 95%;
+      padding: 6px;
+    }
+  </style>
+</head>
+<body>
+  <h1>ENTRY FORM</h1>
+  <form>
+    <table>
+      <tr>
+        <td>Enter your Name:</td>
+        <td><input type="text" required></td>
+      </tr>
+      <tr>
+        <td>Enter your Age:</td>
+        <td><input type="number" min="1" max="100" required></td>
+      </tr>
+      <tr>
+        <td>Enter your Address:</td>
+        <td><textarea rows="3"></textarea></td>
+      </tr>
+      <tr>
+        <td>Nationality:</td>
+        <td>
+          <select>
+            <option>Indian</option>
+            <option>Other</option>
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td>Languages Known:</td>
+        <td>
+          <input type="checkbox" value="English"> English
+          <input type="checkbox" value="Hindi"> Hindi
+          <input type="checkbox" value="Marathi"> Marathi
+        </td>
+      </tr>
+      <tr>
+        <td>Enter your Password:</td>
+        <td><input type="password" required></td>
+      </tr>
+      <tr>
+        <td colspan="2" align="center">
+          <input type="submit" value="Submit">
+          <input type="reset" value="Reset">
+        </td>
+      </tr>
+    </table>
+  </form>
+</body>
+</html>
+
+```
+
+### Q2. Neo4j / Cypher – University Information System (16 Marks)
+
+**1. High-Level Graph Model**
+
+* **Nodes:** `(:Department {name, hod, building})`, `(:Course {name})`, `(:Person {name})`
+* **Relationships:** `(:Department)-[:CONDUCTS]->(:Course)`, `(:Person)-[:RECOMMENDED]->(:Course)`
+
+**2. Create Nodes & Relationships**
+
+```cypher
+CREATE (d1:Department {name: "Physics", hod: "Dr. Deshmukh", building: "Science Block A"}),
+       (d2:Department {name: "Geography", hod: "Dr. Kulkarni", building: "Arts Block B"}),
+       (d3:Department {name: "Computer", hod: "Dr. Patil", building: "IT Block C"}),
+       (d4:Department {name: "Mathematics", hod: "Dr. Joshi", building: "Science Block A"}),
+       (c1:Course {name: "Quantum Mechanics"}),
+       (c2:Course {name: "GIS Mapping"}),
+       (c3:Course {name: "Climatology"}),
+       (c4:Course {name: "Discrete Mathematics"}),
+       (c5:Course {name: "Data Science"}),
+       (p1:Person {name: "Amit"}),
+       (p2:Person {name: "Sneha"})
+
+CREATE (d1)-[:CONDUCTS]->(c1),
+       (d2)-[:CONDUCTS]->(c2),
+       (d2)-[:CONDUCTS]->(c3),
+       (d3)-[:CONDUCTS]->(c4),
+       (d4)-[:CONDUCTS]->(c4),
+       (d3)-[:CONDUCTS]->(c5),
+       (d4)-[:CONDUCTS]->(c5),
+       (p1)-[:RECOMMENDED]->(c2),
+       (p2)-[:RECOMMENDED]->(c2),
+       (p1)-[:RECOMMENDED]->(c3);
+
+```
+
+**3. Cypher Queries**
+
+```cypher
+// a. List the details of all the departments in the university
+MATCH (d:Department)
+RETURN d;
+
+// b. List the names of the courses provided by Physics department
+MATCH (:Department {name: "Physics"})-[:CONDUCTS]->(c:Course)
+RETURN c.name;
+
+// c. List the most recommended course in Geography department
+MATCH (:Department {name: "Geography"})-[:CONDUCTS]->(c:Course)<-[:RECOMMENDED]-(p:Person)
+RETURN c.name, count(p) AS recommendations
+ORDER BY recommendations DESC
+LIMIT 1;
+
+// d. List the names of common courses across Mathematics and Computer department
+MATCH (:Department {name: "Mathematics"})-[:CONDUCTS]->(c:Course)<-[:CONDUCTS]-(:Department {name: "Computer"})
+RETURN c.name;
+
+```
+
+---
+
+All 25 slips are now complete. Let me know if you want a quick viva question bank for MongoDB, Neo4j/Cypher, and HTML5/CSS3/Bootstrap!
